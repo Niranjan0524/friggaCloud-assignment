@@ -18,11 +18,9 @@ export function createApp(items) {
       return res.status(400).json({ error: field + ": " + issue.message });
     }
     if (error.code === 11000) {
-      return res
-        .status(409)
-        .json({
-          error: "SKU already exists. Check active and archived items.",
-        });
+      return res.status(409).json({
+        error: "SKU already exists. Check active and archived items.",
+      });
     }
     if (error.type === "entity.too.large") {
       return res.status(413).json({ error: "Request body is too large." });
